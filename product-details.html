@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleKart | Product Details</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9fc;color:#211b37;font-family:Poppins,sans-serif}
+nav{background:#171525;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:800;color:#d9b8ff}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.details{width:86%;max-width:1100px;margin:55px auto;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.product-image{width:100%;height:520px;object-fit:cover;border-radius:22px}
+.info h1{font-size:34px;margin:12px 0}
+.price{font-size:27px;font-weight:700;color:#8055aa}
+.description{color:#777;line-height:1.8}
+.tag{display:inline-block;background:#eee5fa;color:#704b98;padding:7px 14px;border-radius:20px;font-size:12px}
+.info label{display:block;margin-top:20px;font-weight:600}
+.info select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin-top:9px;font-family:inherit}
+.quantity{display:flex;align-items:center;gap:15px;margin-top:15px}
+.quantity button{width:38px;height:38px;border:0;border-radius:8px;background:#eee5fa;cursor:pointer;font-size:18px}
+.quantity span{font-weight:700}
+.action{width:100%;padding:14px;margin-top:15px;border:0;border-radius:10px;font-family:inherit;font-weight:600;cursor:pointer}
+.cart{background:#211b37;color:white}
+.wish{background:#eee5fa;color:#704b98}
+.back{display:inline-block;margin-top:20px;color:#8055aa;text-decoration:none}
+footer{text-align:center;background:#171525;color:white;padding:25px}
+@media(max-width:700px){
+.details{grid-template-columns:1fr;width:90%;gap:25px;margin:30px auto}
+.product-image{height:370px}
+.info h1{font-size:27px}
+nav{padding:15px}
+}
+</style>
+</head>
+
+<body>
+<nav>
+<div class="logo">StyleKart ✨</div>
+<div>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="wishlist.html">♡ Wishlist</a>
+<a href="cart.html">🛒 Cart</a>
+</div>
+</nav>
+
+<main class="details">
+<div>
+<img id="productImage" class="product-image"
+src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=800"
+alt="Elegant Dress">
+</div>
+
+<div class="info">
+<span class="tag">NEW COLLECTION</span>
+<h1 id="productName">Elegant Dress</h1>
+<div class="price">₹1,499</div>
+
+<p class="description">
+Discover effortless elegance with this beautiful fashion piece.
+Designed for comfort, style and confidence. Perfect for your
+casual outings, celebrations and special occasions.
+</p>
+
+<label for="size">Choose Size</label>
+<select id="size">
+<option>S - Small</option>
+<option selected>M - Medium</option>
+<option>L - Large</option>
+<option>XL - Extra Large</option>
+</select>
+
+<label>Quantity</label>
+<div class="quantity">
+<button onclick="changeQty(-1)">−</button>
+<span id="qty">1</span>
+<button onclick="changeQty(1)">+</button>
+</div>
+
+<button class="action cart" onclick="addSelectedProduct()">Add to Cart 🛒</button>
+<button class="action" style="background:#a77bd1;color:white;"
+onclick="buyNow()">
+    Buy Now ⚡
+<button class="action wish" onclick="addSelectedWishlist()">♡ Add to Wishlist</button>
+<a class="back" href="products.html">← Back to Products</a>
+</div>
+</main>
+
+<footer>
+<h3>StyleKart ✨</h3>
+<p>Style is a way to express yourself.</p>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/wishlist.js"></script>
+<script>
+let quantity = 1;
+
+function changeQty(value) {
+    quantity = Math.max(1, quantity + value);
+    document.getElementById("qty").textContent = quantity;
+}
+
+function addSelectedProduct() {
+    for (let i = 0; i < quantity; i++) {
+        addProduct("p1", "Elegant Dress", 1499);
+    }
+}
+
+function addSelectedWishlist() {
+    const image = document.getElementById("productImage").src;
+    addToWishlist("p1", "Elegant Dress", 1499, image);
+}
+
+function buyNow() {
+    addProduct("p1", "Elegant Dress", 1499);
+    window.location.href = "checkout.html";
+}
+</script>
+</body>
+</html>

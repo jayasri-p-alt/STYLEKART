@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | StyleKart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">STYLE<span>KART.</span></a>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="wishlist.html">Wishlist ♡</a></li>
+        </ul>
+    </nav>
+    <a href="login.html">👤</a>
+</header>
+
+<section class="cart-section">
+    <div class="cart-heading">
+        <span class="shop-tag">YOUR STYLE, YOUR CHOICE</span>
+        <h1>Shopping Cart.</h1>
+        <p>Review your selected fashion items.</p>
+    </div>
+
+    <div class="cart-layout">
+        <div class="cart-products" id="cartProducts"></div>
+
+        <aside class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">₹0</strong>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>Free</strong>
+            </div>
+            <hr>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+            <a href="checkout.html" class="primary-btn checkout-btn">
+                Proceed to Checkout →
+            </a>
+            <a href="products.html" class="continue-shopping">
+                ← Continue Shopping
+            </a>
+        </aside>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <h2>STYLEKART.</h2>
+    <p>Wear Your Own Vibe. ✦</p>
+    <p>© 2026 StyleKart. All Rights Reserved.</p>
+</footer>
+
+<script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleKart | Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>STYLEKART<span>.</span></h2>
+    <a href="products.html">Continue Shopping</a>
+</nav>
+
+<section class="checkout-section">
+    <div class="checkout-heading">
+        <p>STYLEKART / CHECKOUT</p>
+        <h1>Complete Your Order ✨</h1>
+        <span>You're just one step away from your style!</span>
+    </div>
+
+    <div class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form">
+
+            <h2>01. Contact Information</h2>
+            <input type="text" id="customerName" placeholder="Full Name" required>
+            <input type="email" id="customerEmail" placeholder="Email Address" required>
+            <input type="tel" id="customerPhone" placeholder="Phone Number" required>
+
+            <h2>02. Delivery Address</h2>
+            <textarea id="customerAddress" placeholder="House No, Street, City, State, PIN Code" required></textarea>
+
+            <h2>03. Payment Method</h2>
+            <label class="payment-option">
+                <input type="radio" name="payment" value="Cash on Delivery" required>
+                Cash on Delivery
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="UPI">
+                UPI (Demo)
+            </label>
+
+            <button type="submit" class="primary-btn">
+                Place My Order →
+            </button>
+        </form>
+
+        <div class="order-summary">
+            <h2>Your Order</h2>
+            <div id="checkoutItems"></div>
+            <hr>
+            <p>Subtotal <strong id="checkoutSubtotal">₹0</strong></p>
+            <p>Delivery <strong>FREE</strong></p>
+            <h2>Total <span id="checkoutTotal">₹0</span></h2>
+            <small>🔒 Your information is kept secure.</small>
+        </div>
+    </div>
+</section>
+
+<script src="js/checkout.js"></script>
+</body>
+</html>
